@@ -1285,5 +1285,55 @@ a:focus-visible,.redbtn:focus-visible{
   });
 })();
 </script>
+<!-- SKALA 교육생께 드리는 인사. 브라우저마다 한 번만 뜬다(닫으면 norara.notice.skala 저장). -->
+<style>
+.thanks{border:0;padding:0;background:transparent;color:var(--ink);max-width:calc(100vw - 32px);width:440px}
+.thanks::backdrop{background:rgba(20,16,10,.55);backdrop-filter:blur(2px)}
+.thanks .tk{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--lift);padding:30px 26px 22px;text-align:center;overflow:hidden}
+.thanks .tk::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--red-3),var(--red),var(--red-2))}
+.thanks .tk-dot{width:44px;height:44px;border-radius:50%;margin:0 auto 14px;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55) 0 10%,transparent 32%),radial-gradient(circle at 50% 62%,var(--red-2),var(--red) 55%,var(--red-3) 100%);
+  box-shadow:0 0 0 4px var(--rim),0 0 0 5px var(--rim2),0 4px 0 var(--red-3)}
+.thanks .tk-eye{font-size:10.5px;letter-spacing:.3em;color:var(--faint);text-transform:uppercase;padding-left:.3em;margin:0}
+.thanks h2{margin:4px 0 14px;font-size:21px;letter-spacing:-.02em}
+.thanks p.tk-body{margin:0;color:var(--dim);font-size:15px;line-height:1.8;word-break:keep-all}
+.thanks .tk-sign{margin:18px 0 20px;font-size:13px;color:var(--faint)}
+.thanks .tk-sign b{color:var(--ink);font-weight:700}
+.thanks .tk-ok{border:0;border-radius:10px;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:15px;
+  padding:11px 30px;cursor:pointer;box-shadow:0 3px 0 var(--red-3)}
+.thanks .tk-ok:hover{filter:brightness(1.07)}
+.thanks .tk-ok:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red-3)}
+.thanks .tk-ok:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:420px){.thanks .tk{padding:26px 18px 20px}.thanks h2{font-size:19px}.thanks p.tk-body{font-size:14.5px}}
+</style>
+<dialog class="thanks" id="thanks" aria-labelledby="thanksTitle">
+  <div class="tk">
+    <div class="tk-dot" aria-hidden="true"></div>
+    <p class="tk-eye">Thank you</p>
+    <h2 id="thanksTitle">SKALA 교육생 여러분께</h2>
+    <p class="tk-body">그동안 여기 게임들을 즐겨 주셔서 감사합니다.<br>
+      프로젝트 하시느라 정말 수고 많으셨습니다.<br>
+      남은 마무리까지 잘 해내시고,<br>
+      무엇을 준비하시든 좋은 결과 있기를 바랍니다.<br>
+      허브는 제가 손이 닿는 대로 계속 열어 두겠습니다.<br>
+      다시 한번 감사드립니다.</p>
+    <p class="tk-sign">제작자 · <b>광주캠퍼스 4반 정한결</b></p>
+    <button type="button" class="tk-ok" id="thanksOk">감사합니다</button>
+  </div>
+</dialog>
+<script>
+(function () {
+  var KEY = "norara.notice.skala";
+  var d = document.getElementById("thanks");
+  if (!d || typeof d.showModal !== "function") return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  function done() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+  d.addEventListener("close", done);
+  document.getElementById("thanksOk").onclick = function () { d.close(); };
+  d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  d.showModal();
+})();
+</script>
 </body>
 </html>
